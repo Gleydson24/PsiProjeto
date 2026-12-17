@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Participantes | EventHub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">INSCRIÇÕES</p><h1>Participantes</h1><p class="muted">Consulte e gerencie as inscrições nos eventos.</p></div><a class="btn btn-primary" href="{{ url_for('novo_participante') }}">＋ Nova inscrição</a></div>
+<form class="search-bar mb-3" method="get"><input class="form-control" name="q" value="{{ termo }}" placeholder="Buscar por nome ou e-mail..."><select class="form-select" name="evento_id"><option value="">Todos os eventos</option>{% for evento in eventos %}<option value="{{ evento.id }}" {% if evento_id == evento.id %}selected{% endif %}>{{ evento.nome }}</option>{% endfor %}</select><button class="btn btn-outline-primary">Filtrar</button></form>
+<div class="panel">{% if participantes %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Participante</th><th>E-mail</th><th>Evento</th><th class="text-end">Ação</th></tr></thead><tbody>{% for p in participantes %}<tr><td><strong>{{ p.nome }}</strong></td><td>{{ p.email }}</td><td>{{ p.evento.nome }}</td><td class="text-end"><form method="post" action="{{ url_for('excluir_participante', participante_id=p.id) }}" onsubmit="return confirm('Remover esta inscrição?')"><button class="btn btn-sm btn-outline-danger">Remover</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>Nenhum participante encontrado</h3><p>Cadastre uma inscrição para começar.</p></div>{% endif %}</div>
+{% endblock %}

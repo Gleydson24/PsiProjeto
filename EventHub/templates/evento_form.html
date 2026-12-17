@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if evento else 'Novo' }} evento | EventHub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">EVENTOS</p><h1>{{ 'Editar evento' if evento else 'Novo evento' }}</h1><p class="muted">Preencha as informações abaixo.</p></div><a class="btn btn-light" href="{{ url_for('listar_eventos') }}">Voltar</a></div>
+<div class="panel form-panel"><form method="post">
+<div class="mb-3"><label class="form-label">Nome do evento *</label><input class="form-control" name="nome" maxlength="100" required value="{{ request.form.get('nome', evento.nome if evento else '') }}"></div>
+<div class="mb-3"><label class="form-label">Descrição</label><textarea class="form-control" name="descricao" rows="3">{{ request.form.get('descricao', evento.descricao if evento else '') }}</textarea></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Data *</label><input type="date" class="form-control" name="data" required value="{{ request.form.get('data', evento.data.isoformat() if evento else '') }}"></div><div class="col-md-6 mb-3"><label class="form-label">Local *</label><input class="form-control" name="local" maxlength="150" required value="{{ request.form.get('local', evento.local if evento else '') }}"></div></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Categoria *</label><input class="form-control" name="categoria" maxlength="50" required placeholder="Ex.: Acadêmico" value="{{ request.form.get('categoria', evento.categoria if evento else '') }}"></div><div class="col-md-6 mb-3"><label class="form-label">Quantidade de vagas *</label><input type="number" min="1" class="form-control" name="vagas" required value="{{ request.form.get('vagas', evento.vagas if evento else 30) }}"></div></div>
+<button class="btn btn-primary">Salvar evento</button>
+</form></div>
+{% endblock %}

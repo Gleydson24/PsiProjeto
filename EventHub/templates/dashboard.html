@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | EventHub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Dashboard</h1><p class="muted">Acompanhe os eventos e inscrições em um só lugar.</p></div><a class="btn btn-primary" href="{{ url_for('novo_evento') }}">＋ Novo evento</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="stat-card"><div class="stat-icon purple">▣</div><div><p>Total de eventos</p><strong>{{ total_eventos }}</strong></div></div></div>
+  <div class="col-md-6"><div class="stat-card"><div class="stat-icon green">♙</div><div><p>Participantes inscritos</p><strong>{{ total_participantes }}</strong></div></div></div>
+</div>
+<div class="panel"><div class="panel-heading"><div><h2>Próximos eventos</h2><p class="muted">Eventos cadastrados recentemente ou com data próxima.</p></div><a href="{{ url_for('listar_eventos') }}">Ver todos →</a></div>
+{% if eventos %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Inscritos</th></tr></thead><tbody>
+{% for evento, inscritos in eventos %}<tr><td><strong>{{ evento.nome }}</strong><small class="d-block text-secondary">{{ evento.categoria }}</small></td><td>{{ evento.data.strftime('%d/%m/%Y') }}</td><td>{{ evento.local }}</td><td><span class="count-pill">{{ inscritos }} / {{ evento.vagas }}</span></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">▣</div><h3>Nenhum evento cadastrado</h3><p>Comece criando o primeiro evento.</p><a class="btn btn-primary" href="{{ url_for('novo_evento') }}">Cadastrar evento</a></div>{% endif %}
+</div>
+{% endblock %}

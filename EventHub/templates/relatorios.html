@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Relatórios | EventHub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Relatórios</h1><p class="muted">Resumo de inscrições por evento.</p></div></div>
+<div class="panel">{% if resumo %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Evento</th><th>Data</th><th>Participantes</th><th>Vagas disponíveis</th></tr></thead><tbody>{% for evento, inscritos in resumo %}<tr><td><strong>{{ evento.nome }}</strong></td><td>{{ evento.data.strftime('%d/%m/%Y') }}</td><td>{{ inscritos }}</td><td>{{ evento.vagas - inscritos }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>Sem dados para apresentar</h3><p>Cadastre eventos para gerar relatórios.</p></div>{% endif %}</div>
+{% endblock %}

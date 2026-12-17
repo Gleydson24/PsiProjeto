@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Eventos | EventHub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">GERENCIAMENTO</p><h1>Eventos</h1><p class="muted">Cadastre e organize os eventos da plataforma.</p></div><a class="btn btn-primary" href="{{ url_for('novo_evento') }}">＋ Novo evento</a></div>
+<form class="search-bar mb-3" method="get"><input class="form-control" name="q" value="{{ termo }}" placeholder="Buscar por nome, categoria ou local..."><button class="btn btn-outline-primary">Buscar</button></form>
+<div class="panel">
+{% if eventos %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Vagas</th><th class="text-end">Ações</th></tr></thead><tbody>
+{% for evento in eventos %}<tr><td><strong>{{ evento.nome }}</strong><small class="d-block text-secondary">{{ evento.categoria }}</small></td><td>{{ evento.data.strftime('%d/%m/%Y') }}</td><td>{{ evento.local }}</td><td>{{ evento.participantes|length }} / {{ evento.vagas }}</td><td class="text-end"><a class="btn btn-sm btn-light" href="{{ url_for('editar_evento', evento_id=evento.id) }}">Editar</a> <form class="d-inline" method="post" action="{{ url_for('excluir_evento', evento_id=evento.id) }}" onsubmit="return confirm('Deseja realmente excluir este evento?')"><button class="btn btn-sm btn-outline-danger">Excluir</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><h3>Nenhum resultado encontrado</h3><p>Cadastre um evento ou altere sua busca.</p></div>{% endif %}
+</div>
+{% endblock %}
