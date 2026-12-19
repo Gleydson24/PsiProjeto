@@ -36,3 +36,7 @@ O banco SQLite é criado automaticamente na primeira execução.
 - `extencao.py`: extensão SQLAlchemy.
 - `templates/`: páginas HTML.
 - `static/css/style.css`: estilos.
+
+Grupo:
+Gleydson Dallyson Pimenta de Brito
+Athos Gabriel Medeiros de Brito
